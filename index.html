@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Media Grail</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #111827;
+      --accent: #2563eb;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+      background: rgba(255,255,255,0.92) !important;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 0;
+    }
+
+    .navbar-brand {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--primary) !important;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-link {
+      color: var(--muted) !important;
+      font-weight: 500;
+      transition: 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--accent) !important;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 6rem 1rem 4rem;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: #e8efff;
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      letter-spacing: -2px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* BUTTON */
+
+    .custom-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 20px;
+      font-weight: 600;
+      transition: 0.2s ease;
+      display: inline-block;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .custom-btn:hover {
+      background: #1d4ed8;
+      color: white;
+    }
+
+    /* SECTIONS */
+
+    section {
+      margin-bottom: 5rem;
+    }
+
+    .section-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    /* CARDS */
+
+    .media-card {
+      background: var(--surface);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.25s ease;
+      height: 100%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .media-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 35px rgba(0,0,0,0.08);
+    }
+
+    .media-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: contain;
+      background-color: #f3f4f6;
+      padding: 10px;
+    }
+
+    .media-content {
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .media-title {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .media-category {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ABOUT */
+
+    .about-box {
+      background: white;
+      border-radius: 20px;
+      padding: 3rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 768px) {
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero {
+        padding-top: 5rem;
+      }
+
+      .media-card img {
+        height: 240px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+
+      <a class="navbar-brand" href="#">Media Grail</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+
+        <ul class="navbar-nav ms-auto">
+
+          <li class="nav-item">
+            <a class="nav-link" href="#music">Music</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#movies">Movies</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#shows">Shows</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#collection">Collection</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About</a>
+          </li>
+
+        </ul>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+
+  <header class="hero">
+
+    <div class="container">
+
+      <div class="hero-tag">
+        Curated Entertainment Platform
+      </div>
+
+      <h1>Media Grail</h1>
+
+      <p>
+        Discover handpicked music, movies, and shows through a clean and modern
+        media browsing experience designed for everyday exploration.
+      </p>
+
+      <div class="mt-4">
+        <a href="#collection" class="custom-btn">
+          Browse Collection
+        </a>
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- MAIN -->
+
+  <main class="container">
+
+    <!-- MUSIC -->
+
+    <section id="music">
+
+      <h2 class="section-title">
+        Music Picks
+      </h2>
+
+      <p class="section-subtitle">
+        Featured artists selected for creativity, influence, and replay value.
+      </p>
+
+      <div class="mb-4">
+        <button class="custom-btn" onclick="refreshAll()">
+          Refresh Picks
+        </button>
+      </div>
+
+      <div class="row g-4" id="musicGrid">
+
+        <div class="col-12 col-md-4">
+
+          <div class="media-card">
+
+            <img src="tyler.jfif" alt="Tyler, The Creator">
+
+            <div class="media-content">
+
+              <p class="media-title">
+                Tyler, The Creator
+              </p>
+
+              <p class="media-category">
+                Alternative Hip-Hop
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="col-12 col-md-4">
+
+          <div class="media-card">
+
+            <img src="Frank.jpg" alt="Frank Ocean">
+
+            <div class="media-content">
+
+              <p class="media-title">
+                Frank Ocean
+              </p>
+
+              <p class="media-category">
+                R&B / Experimental
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="col-12 col-md-4">
+
+          <div class="media-card">
+
+            <img src="Jimi.jpg" alt="Jimi Hendrix">
+
+            <div class="media-content">
+
+              <p class="media-title">
+                Jimi Hendrix
+              </p>
+
+              <p class="media-category">
+                Classic Rock
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- MOVIES -->
+
+    <section id="movies">
+
+      <h2 class="section-title">
+        Movie Recommendations
+      </h2>
+
+      <p class="section-subtitle">
+        Films that balance storytelling, cinematography, and cultural impact.
+      </p>
+
+      <div class="row g-4" id="movieGrid">
+
+        <div class="col-12 col-md-4">
+
+          <div class="media-card">
+
+            <img src="Pearl.jfif" alt="Pearl">
+
+            <div class="media-content">
+
+              <p class="media-title">
+                Pearl
+              </p>
+
+              <p class="media-category">
+                Psychological Horror
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="col-12 col-md-4">
+
+          <div class="media-card">
+
+            <img src="Interstellar.jpg" alt="Interstellar">
+
+            <div class="media-content">
+
+              <p class="media-title">
+                Interstellar
+              </p>
+
+              <p class="media-category">
+                Science Fiction
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="col-12 col-md-4">
+
+          <div class="media-card">
+
+            <img src="Incredibles.jfif" alt="The Incredibles">
+
+            <div class="media-content">
+
+              <p class="media-title">
+                The Incredibles
+              </p>
+
+              <p class="media-category">
+                Animated Action
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SHOWS -->
+
+    <section id="shows">
+
+      <h2 class="section-title">
+        Show Recommendations
+      </h2>
+
+      <p class="section-subtitle">
+        Popular series chosen for strong world-building and character development.
+      </p>
+
+      <div class="row g-4" id="showGrid">
+
+        <div class="col-12 col-md-4">
+
+          <div class="media-card">
+
+            <img src="jjk.jpg" alt="Jujutsu Kaisen">
+
+            <div class="media-content">
+
+              <p class="media-title">
+                Jujutsu Kaisen
+              </p>
+
+              <p class="media-category">
+                Anime / Action
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="col-12 col-md-4">
+
+          <div class="media-card">
+
+            <img src="Invincible.jpg" alt="Invincible">
+
+            <div class="media-content">
+
+              <p class="media-title">
+                Invincible
+              </p>
+
+              <p class="media-category">
+                Animated Superhero
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="col-12 col-md-4">
+
+          <div class="media-card">
+
+            <img src="Breaking Bad.jpg" alt="Breaking Bad">
+
+            <div class="media-content">
+
+              <p class="media-title">
+                Breaking Bad
+              </p>
+
+              <p class="media-category">
+                Crime Drama
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- COLLECTION -->
+
+    <section id="collection">
+
+      <h2 class="section-title">
+        Full Collection
+      </h2>
+
+      <p class="section-subtitle">
+        Explore every featured recommendation in one place.
+      </p>
+
+      <div class="row g-4">
+
+        <div class="col-6 col-md-3">
+          <div class="media-card">
+            <img src="tyler.jfif" alt="Tyler, The Creator">
+            <div class="media-content">
+              <p class="media-title">Tyler, The Creator</p>
+              <p class="media-category">Music</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="media-card">
+            <img src="Frank.jpg" alt="Frank Ocean">
+            <div class="media-content">
+              <p class="media-title">Frank Ocean</p>
+              <p class="media-category">Music</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="media-card">
+            <img src="Jimi.jpg" alt="Jimi Hendrix">
+            <div class="media-content">
+              <p class="media-title">Jimi Hendrix</p>
+              <p class="media-category">Music</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="media-card">
+            <img src="Pearl.jfif" alt="Pearl">
+            <div class="media-content">
+              <p class="media-title">Pearl</p>
+              <p class="media-category">Movie</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="media-card">
+            <img src="Interstellar.jpg" alt="Interstellar">
+            <div class="media-content">
+              <p class="media-title">Interstellar</p>
+              <p class="media-category">Movie</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="media-card">
+            <img src="Incredibles.jfif" alt="The Incredibles">
+            <div class="media-content">
+              <p class="media-title">The Incredibles</p>
+              <p class="media-category">Movie</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="media-card">
+            <img src="Jurrassic.png" alt="Jurassic Park">
+            <div class="media-content">
+              <p class="media-title">Jurassic Park</p>
+              <p class="media-category">Movie</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="media-card">
+            <img src="star.webp" alt="Star Wars">
+            <div class="media-content">
+              <p class="media-title">Star Wars</p>
+              <p class="media-category">Movie</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="media-card">
+            <img src="jjk.jpg" alt="Jujutsu Kaisen">
+            <div class="media-content">
+              <p class="media-title">Jujutsu Kaisen</p>
+              <p class="media-category">Show</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="media-card">
+            <img src="Invincible.jpg" alt="Invincible">
+            <div class="media-content">
+              <p class="media-title">Invincible</p>
+              <p class="media-category">Show</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="media-card">
+            <img src="Breaking Bad.jpg" alt="Breaking Bad">
+            <div class="media-content">
+              <p class="media-title">Breaking Bad</p>
+              <p class="media-category">Show</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+
+      <div class="about-box text-center">
+
+        <h2 class="section-title">
+          About Media Grail
+        </h2>
+
+        <p class="mt-3">
+          Media Grail is a media discovery platform focused on delivering
+          curated recommendations across music, film, and television.
+          The experience emphasizes clean design, accessibility, and
+          modern responsive layouts to create an engaging browsing experience.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container">
+
+      <p>
+        Media Grail • Designed with HTML, CSS & Bootstrap
+      </p>
+
+    </div>
+
+  </footer>
+
+  <!-- SCRIPT -->
+
+  <script>
+
+    function refreshAll() {
+
+      /* MUSIC */
+
+      document.getElementById("musicGrid").innerHTML = `
+
+        <div class="col-12 col-md-4">
+          <div class="media-card">
+            <img src="Frank.jpg" alt="Frank Ocean">
+            <div class="media-content">
+              <p class="media-title">Frank Ocean</p>
+              <p class="media-category">R&B / Experimental</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="media-card">
+            <img src="Jimi.jpg" alt="Jimi Hendrix">
+            <div class="media-content">
+              <p class="media-title">Jimi Hendrix</p>
+              <p class="media-category">Classic Rock</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="media-card">
+            <img src="tyler.jfif" alt="Tyler, The Creator">
+            <div class="media-content">
+              <p class="media-title">Tyler, The Creator</p>
+              <p class="media-category">Alternative Hip-Hop</p>
+            </div>
+          </div>
+        </div>
+
+      `;
+
+      /* MOVIES */
+
+      document.getElementById("movieGrid").innerHTML = `
+
+        <div class="col-12 col-md-4">
+          <div class="media-card">
+            <img src="Jurrassic.png" alt="Jurassic Park">
+            <div class="media-content">
+              <p class="media-title">Jurassic Park</p>
+              <p class="media-category">Adventure / Sci-Fi</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="media-card">
+            <img src="star.webp" alt="Star Wars">
+            <div class="media-content">
+              <p class="media-title">Star Wars</p>
+              <p class="media-category">Space Opera</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="media-card">
+            <img src="Interstellar.jpg" alt="Interstellar">
+            <div class="media-content">
+              <p class="media-title">Interstellar</p>
+              <p class="media-category">Science Fiction</p>
+            </div>
+          </div>
+        </div>
+
+      `;
+
+      /* SHOWS */
+
+      document.getElementById("showGrid").innerHTML = `
+
+        <div class="col-12 col-md-4">
+          <div class="media-card">
+            <img src="Breaking Bad.jpg" alt="Breaking Bad">
+            <div class="media-content">
+              <p class="media-title">Breaking Bad</p>
+              <p class="media-category">Crime Drama</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="media-card">
+            <img src="Invincible.jpg" alt="Invincible">
+            <div class="media-content">
+              <p class="media-title">Invincible</p>
+              <p class="media-category">Animated Superhero</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="media-card">
+            <img src="jjk.jpg" alt="Jujutsu Kaisen">
+            <div class="media-content">
+              <p class="media-title">Jujutsu Kaisen</p>
+              <p class="media-category">Anime / Action</p>
+            </div>
+          </div>
+        </div>
+
+      `;
+
+    }
+
+  </script>
+
+  <!-- Bootstrap JS -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
